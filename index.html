@@ -1,1 +1,1669 @@
-<html><body>setting up...</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mhoooo — Brand Kit</title>
+<meta name="description" content="Brand guidelines, content assets, and templates for mhoooo — Your AI department.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   CSS CUSTOM PROPERTIES
+   ═══════════════════════════════════════════ */
+:root {
+  --bg: #0a0a0f;
+  --bg-surface: #111118;
+  --bg-elevated: #1a1a24;
+  --bg-card: #14141e;
+  --border: #222233;
+  --border-hover: #333348;
+  --text: #e4e4ed;
+  --text-muted: #8888a4;
+  --text-dim: #555570;
+  --purple: #8b5cf6;
+  --purple-dim: #7c3aed;
+  --purple-glow: rgba(139, 92, 246, 0.15);
+  --cyan: #06b6d4;
+  --cyan-dim: #0891b2;
+  --cyan-glow: rgba(6, 182, 212, 0.15);
+  --gradient: linear-gradient(135deg, #8b5cf6, #06b6d4);
+  --gradient-text: linear-gradient(135deg, #a78bfa, #22d3ee);
+  --success: #22c55e;
+  --font-display: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --sidebar-width: 260px;
+  --transition: 0.2s ease;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+body {
+  font-family: var(--font-display);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--purple);
+  color: white;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+a { color: var(--purple); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--cyan); }
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════ */
+.app { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar-logo span {
+  font-size: 11px;
+  font-weight: 500;
+  display: block;
+  background: none;
+  -webkit-text-fill-color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+.nav-section {
+  margin-bottom: 6px;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  padding: 12px 12px 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  background: var(--purple-glow);
+  color: var(--text);
+}
+
+.nav-link.active {
+  background: var(--purple-glow);
+  color: var(--purple);
+}
+
+.nav-link svg {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.nav-link.active svg { opacity: 1; }
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+}
+
+/* Mobile hamburger */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 16px; left: 16px;
+  z-index: 200;
+  width: 40px; height: 40px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.hamburger svg { width: 20px; height: 20px; }
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 90;
+}
+
+/* Main */
+.main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  min-width: 0;
+}
+
+.content-area {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION STYLES
+   ═══════════════════════════════════════════ */
+.section {
+  margin-bottom: 72px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  margin-bottom: 36px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-number {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cyan);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  position: relative;
+  transition: border-color var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+}
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--purple);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.card-body {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.card-body p { margin-bottom: 12px; }
+.card-body p:last-child { margin-bottom: 0; }
+
+.card-body strong { color: var(--text); font-weight: 600; }
+
+.card-body ul, .card-body ol {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+
+.card-body li { margin-bottom: 4px; }
+
+.card-body h4 {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+/* Copy button */
+.copy-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: all var(--transition);
+  z-index: 5;
+}
+
+.copy-btn:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.copy-btn.copied {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.copy-btn svg { width: 14px; height: 14px; }
+
+/* Platform badge */
+.platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Sub-tabs inside sections */
+.sub-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  flex-wrap: wrap;
+}
+
+.sub-tab {
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  background: none;
+  font-family: var(--font-display);
+}
+
+.sub-tab:hover { color: var(--text); }
+
+.sub-tab.active {
+  background: var(--purple-glow);
+  color: var(--purple);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ═══════════════════════════════════════════
+   BRAND GUIDELINES SECTION
+   ═══════════════════════════════════════════ */
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.color-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.color-card:hover { border-color: var(--border-hover); }
+
+.color-swatch {
+  height: 100px;
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 16px;
+}
+
+.color-swatch span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.color-info {
+  padding: 14px 16px;
+}
+
+.color-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.color-use {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.font-sample {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+
+.font-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.font-display-sample {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.font-mono-sample {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.font-weights {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.font-weight-item {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.font-weight-item span {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Email signature preview */
+.email-preview {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 24px;
+  margin: 16px 0;
+  color: #333;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+/* Blog content */
+.blog-content {
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.9;
+}
+
+.blog-content h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 32px 0 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.blog-content h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.blog-content h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 24px 0 8px;
+}
+
+.blog-content p { margin-bottom: 14px; }
+
+.blog-content ul, .blog-content ol {
+  padding-left: 24px;
+  margin-bottom: 14px;
+}
+
+.blog-content li { margin-bottom: 6px; }
+
+.blog-content em { color: var(--text); font-style: italic; }
+
+.blog-content strong { color: var(--text); }
+
+.blog-meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.blog-meta-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════════
+   TOAST
+   ═══════════════════════════════════════════ */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--success);
+  color: var(--success);
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ═══════════════════════════════════════════
+   DEERFLOW BADGE
+   ═══════════════════════════════════════════ */
+.deerflow-badge {
+  position: fixed;
+  bottom: 16px;
+  left: calc(var(--sidebar-width) + 16px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  opacity: 0.5;
+  text-decoration: none;
+  transition: opacity var(--transition);
+  z-index: 50;
+}
+
+.deerflow-badge:hover {
+  opacity: 1;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .overlay.open {
+    display: block;
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .content-area {
+    padding: 72px 20px 80px;
+  }
+
+  .section-title { font-size: 22px; }
+
+  .copy-btn {
+    position: static;
+    margin-bottom: 12px;
+  }
+
+  .color-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sub-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .deerflow-badge {
+    left: 16px;
+  }
+
+  .font-display-sample {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile hamburger -->
+<button class="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<!-- Overlay for mobile -->
+<div class="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+
+<!-- ════════════════════════════════════════
+     SIDEBAR
+     ════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      mhoooo
+      <span>Brand Kit</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-label">Content Assets</div>
+      <a href="#social" class="nav-link active" data-section="social">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Social Profiles
+      </a>
+      <a href="#posts" class="nav-link" data-section="posts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Launch Posts
+      </a>
+      <a href="#email" class="nav-link" data-section="email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Templates
+      </a>
+      <a href="#blog" class="nav-link" data-section="blog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Blog Posts
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-section-label">Brand</div>
+      <a href="#brand" class="nav-link" data-section="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Brand Guidelines
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    v1.0 — April 2026
+  </div>
+</aside>
+
+<!-- ════════════════════════════════════════
+     MAIN CONTENT
+     ════════════════════════════════════════ -->
+<main class="main">
+<div class="content-area">
+
+<!-- ═══════════════════════════════════════
+     SECTION 1: SOCIAL MEDIA PROFILES
+     ═══════════════════════════════════════ -->
+<div id="social" class="section">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <h2 class="section-title">Social Media Profiles</h2>
+    <p class="section-desc">Ready-to-paste copy for LinkedIn, Facebook, and X/Twitter company pages.</p>
+  </div>
+
+  <div class="sub-tabs" data-tabgroup="social">
+    <button class="sub-tab active" data-tab="linkedin">LinkedIn</button>
+    <button class="sub-tab" data-tab="facebook">Facebook</button>
+    <button class="sub-tab" data-tab="twitter">X / Twitter</button>
+  </div>
+
+  <!-- LinkedIn -->
+  <div class="tab-content active" data-tabcontent="linkedin">
+    <div class="card">
+      <button class="copy-btn" data-copy="linkedin-headline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Headline</div>
+      <div class="card-body" id="linkedin-headline">Your AI department. We embed AI systems into Thai SMEs — so one person can do the work of ten.</div>
+    </div>
+
+    <div class="card">
+      <button class="copy-btn" data-copy="linkedin-tagline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Tagline</div>
+      <div class="card-body" id="linkedin-tagline">AI systems that work while you sleep. 🐷</div>
+    </div>
+
+    <div class="card">
+      <button class="copy-btn" data-copy="linkedin-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">About</div>
+      <div class="card-body" id="linkedin-about">
+        <p>mhoooo is a Bangkok-based tech consultancy that builds AI departments for small and medium businesses across Thailand.</p>
+        <p>We don't sell software licenses. We don't offer generic chatbots. We become your AI team — analyzing your operations, identifying where AI creates the most leverage, then building, deploying, and maintaining custom systems that run on your own infrastructure.</p>
+        <p>Every client gets a dedicated AI environment powered by a private Mac Mini. No shared cloud. No data leaving your control. Your AI works exclusively for you.</p>
+        <p><strong>What we build:</strong></p>
+        <ul>
+          <li>Automated customer service via LINE and social channels</li>
+          <li>AI-generated content pipelines for marketing</li>
+          <li>Competitive intelligence and market monitoring dashboards</li>
+          <li>Operations automation — scheduling, invoicing, inventory</li>
+          <li>Data analysis and reporting that used to take your team days</li>
+        </ul>
+        <p>Founded by Tanyawit Nilnavarat (Moo), a Thai-American entrepreneur who's been building in tech from Seattle to Bangkok. After years of watching Thai businesses struggle to adopt AI — not because the tech isn't there, but because nobody translates it into their language, their workflow, their budget — mhoooo was born.</p>
+        <p>เราพูดไทย เข้าใจธุรกิจไทย และเราสร้าง AI ที่ทำงานให้คุณจริงๆ</p>
+        <p>🌐 mhoooo.com<br>📩 tanyawit@mhoooo.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facebook -->
+  <div class="tab-content" data-tabcontent="facebook">
+    <div class="card">
+      <button class="copy-btn" data-copy="fb-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">About (Short)</div>
+      <div class="card-body" id="fb-about">Your AI department. We build custom AI systems for Thai SMEs — content, automation, market intelligence, and more. One person. Ten people's output. 🐷</div>
+    </div>
+
+    <div class="card">
+      <button class="copy-btn" data-copy="fb-description"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Description</div>
+      <div class="card-body" id="fb-description">
+        <p>mhoooo คือพาร์ทเนอร์ AI สำหรับธุรกิจ SME ไทย</p>
+        <p>เราไม่ขายซอฟต์แวร์ เราสร้างระบบ AI ที่ทำงานจริงในธุรกิจของคุณ — ตั้งแต่ตอบลูกค้าอัตโนมัติ สร้างคอนเทนต์ วิเคราะห์ตลาด ไปจนถึงจัดการงาน operation ที่กินเวลาทีมคุณทุกวัน</p>
+        <p>ทุก client ได้เครื่อง Mac Mini ส่วนตัว รันระบบ AI ของตัวเอง ไม่ share กับใคร ข้อมูลไม่หลุดออกไปไหน</p>
+        <p>ก่อตั้งโดย Moo — Thai-American ที่เชื่อว่าธุรกิจไทยควรมี AI department ได้ โดยไม่ต้องจ้างทีม IT 10 คน</p>
+        <p>🌐 mhoooo.com | 📩 tanyawit@mhoooo.com</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="copy-btn" data-copy="fb-bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Bio (101 chars)</div>
+      <div class="card-body" id="fb-bio">Your AI department 🐷 Custom AI systems for Thai SMEs. One person, ten people's output. Bangkok-based.</div>
+    </div>
+  </div>
+
+  <!-- Twitter/X -->
+  <div class="tab-content" data-tabcontent="twitter">
+    <div class="card">
+      <button class="copy-btn" data-copy="x-bio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Bio (160 chars)</div>
+      <div class="card-body" id="x-bio">Your AI department 🐷 Building custom AI systems for Thai SMEs. One founder + AI = a ten-person team. Bangkok → the world. ก่อตั้งโดย @onemuhre</div>
+    </div>
+
+    <div class="card">
+      <button class="copy-btn" data-copy="x-pinned"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Pinned Tweet</div>
+      <div class="card-body" id="x-pinned">
+        <p>I lost everything buying the dip in GameFi.</p>
+        <p>No stop-loss. No plan. Just conviction and copium.</p>
+        <p>Moved back to Bangkok with nothing and started over.</p>
+        <p>Now I'm building mhoooo — an AI consultancy that gives Thai SMEs a full AI department without hiring a single developer.</p>
+        <p>Each client gets their own dedicated Mac Mini running private AI systems. No shared cloud. No data leaks. Your AI, your hardware.</p>
+        <p>What we build:<br>
+        → LINE chatbots that actually understand Thai context<br>
+        → Content pipelines that produce while you sleep<br>
+        → Market intel dashboards that replace hours of manual research<br>
+        → Operations automation for the boring stuff killing your team</p>
+        <p>I don't sell software. I sell outcomes.</p>
+        <p>If you're running a Thai business and AI still feels like it's "not for you" — DM me.</p>
+        <p>Free consult. No pitch deck. Just a conversation about what's eating your time.</p>
+        <p>🐷 mhoooo.com</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2: LAUNCH POSTS
+     ═══════════════════════════════════════ -->
+<div id="posts" class="section">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <h2 class="section-title">Launch Posts</h2>
+    <p class="section-desc">Five posts to announce mhoooo across LinkedIn, Facebook, and X. Each designed for cross-posting with minor platform adjustments.</p>
+  </div>
+
+  <!-- Post 1 -->
+  <div class="card">
+    <button class="copy-btn" data-copy="post1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+    <div class="card-label">Post 1 — Founder Story</div>
+    <div class="card-title">Why I Started mhoooo</div>
+    <div class="card-body" id="post1">
+      <p>Three years ago I was in Seattle, watching my crypto portfolio hit numbers I never imagined.</p>
+      <p>Then I bought the dip. And the dip dipped. And I kept buying.</p>
+      <p>No stop-loss. No exit plan. Just pure conviction that "it'll come back."</p>
+      <p>It didn't.</p>
+      <p>I moved back to Bangkok with basically nothing. ย้ายกลับมาไทยแบบเริ่มใหม่จากศูนย์</p>
+      <p>But that loss taught me something I couldn't learn from any degree: systems beat conviction. Every time.</p>
+      <p>So when I started rebuilding, I didn't start another trading portfolio. I started building systems — AI systems specifically — for people like me. Entrepreneurs running small businesses who don't have the budget for a tech team but desperately need one.</p>
+      <p>That's mhoooo. Your AI department.</p>
+      <p>ไม่ต้องจ้างทีม IT 10 คน ให้ AI ทำงานแทนได้เลย</p>
+      <p>We're officially live. And this time, I have a stop-loss. 🐷</p>
+      <p>→ mhoooo.com</p>
+    </div>
+  </div>
+
+  <!-- Post 2 -->
+  <div class="card">
+    <button class="copy-btn" data-copy="post2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+    <div class="card-label">Post 2 — Concept</div>
+    <div class="card-title">What Is "Your AI Department"?</div>
+    <div class="card-body" id="post2">
+      <p>Big companies have entire AI teams. Data scientists. ML engineers. Prompt engineers. Product managers.</p>
+      <p>Small businesses have… ChatGPT and hope.</p>
+      <p>mhoooo sits in the middle. We become your AI department — but without the enterprise price tag or the corporate nonsense.</p>
+      <p>Here's what that actually means:</p>
+      <p>📱 <strong>Customer service on autopilot</strong> — Your LINE, Facebook, IG responses handled 24/7 with AI that actually understands Thai context. ไม่ใช่แปลจาก English มาแล้วแปลกๆ</p>
+      <p>📝 <strong>Content that creates itself</strong> — Blog posts, social captions, product descriptions generated in your brand voice.</p>
+      <p>📊 <strong>Market intel without the analyst</strong> — Competitor tracking, price monitoring, trend reports delivered to your inbox every week.</p>
+      <p>⚙️ <strong>Operations that don't need babysitting</strong> — Scheduling, invoicing, inventory alerts, reporting — all automated.</p>
+      <p>And everything runs on your own dedicated hardware. No shared servers. No data going anywhere you don't control.</p>
+      <p>That's the difference between using AI tools and having an AI department.</p>
+      <p>🐷 mhoooo.com</p>
+    </div>
+  </div>
+
+  <!-- Post 3 -->
+  <div class="card">
+    <button class="copy-btn" data-copy="post3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+    <div class="card-label">Post 3 — Problem</div>
+    <div class="card-title">Thai SMEs Are Drowning (And AI Could Be the Lifeline)</div>
+    <div class="card-body" id="post3">
+      <p>A conversation I have at least once a week:</p>
+      <p>"Moo, I know AI is important but I don't know where to start."</p>
+      <p>Then I ask what's eating their time. The answer is always the same:</p>
+      <p>→ Answering the same LINE messages 50 times a day<br>
+      → Creating social content when they barely have time to eat<br>
+      → Manually tracking competitors by scrolling their Facebook pages<br>
+      → Copy-pasting data between spreadsheets at midnight<br>
+      → Writing proposals that take 4 hours for a 20K baht deal</p>
+      <p>These aren't tech problems. They're time problems. And Thai SME owners are some of the hardest-working people I know — they don't need to work harder. They need systems.</p>
+      <p>ปัญหาไม่ใช่ว่าเจ้าของธุรกิจขี้เกียจ ปัญหาคือทำทุกอย่างเองคนเดียว</p>
+      <p>Thailand's digital economy is projected to hit $53 billion by 2030. The businesses that will capture that growth are the ones that figure out how to do more with less — right now.</p>
+      <p>That's literally what we built mhoooo to solve.</p>
+      <p>If this sounds like your Tuesday, let's talk. No cost, no pitch. Just clarity.</p>
+      <p>🐷 mhoooo.com</p>
+    </div>
+  </div>
+
+  <!-- Post 4 -->
+  <div class="card">
+    <button class="copy-btn" data-copy="post4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+    <div class="card-label">Post 4 — Behind the Scenes</div>
+    <div class="card-title">What Actually Goes Into Building an AI System</div>
+    <div class="card-body" id="post4">
+      <p>People think building AI systems is about choosing the right model.</p>
+      <p>It's not. It's about understanding the business.</p>
+      <p>Here's what the first 2 weeks with a new mhoooo client actually look like:</p>
+      <p><strong>Week 1: Audit</strong><br>
+      I sit in your business (physically or virtually) and watch how things actually work. Not how you think they work — how they actually work.<br><br>
+      Where does time disappear? What gets dropped? What makes you say "I wish someone could just handle this"?<br><br>
+      เข้าไปนั่งดูจริงๆ ว่างานติดตรงไหน อะไรกินเวลาเยอะสุด</p>
+      <p><strong>Week 2: Build</strong><br>
+      I pick the highest-leverage automation — the one thing that will save the most hours — and build it first. Not a proof of concept. A working system.<br><br>
+      Last client: we automated their LINE responses on Day 8. Their team got 3 hours back. Every. Single. Day.</p>
+      <p><strong>Week 3+: Maintain &amp; Expand</strong><br>
+      The system runs. I monitor it. We add more. Your AI department grows with your business.</p>
+      <p>No 6-month implementation timeline. No "discovery phase" that costs $50K. Just results, fast.</p>
+      <p>🐷 This is what we do at mhoooo. mhoooo.com</p>
+    </div>
+  </div>
+
+  <!-- Post 5 -->
+  <div class="card">
+    <button class="copy-btn" data-copy="post5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+    <div class="card-label">Post 5 — CTA</div>
+    <div class="card-title">Free Consultation — Let's Find Your 3 Hours</div>
+    <div class="card-body" id="post5">
+      <p>Every business owner I've talked to has at least 3 hours per day being eaten by tasks that AI could handle.</p>
+      <p>Three hours. That's 15 hours a week. 60 hours a month.</p>
+      <p>That's a part-time employee's entire schedule — except you're doing it yourself, on top of actually running your business.</p>
+      <p>Here's my offer:</p>
+      <p>📞 <strong>30-minute call. Free. No pitch deck.</strong></p>
+      <p>I'll ask you 5 questions about your daily operations. By the end of the call, I'll tell you exactly which 3 tasks AI could take off your plate tomorrow — and roughly how much time and money that saves you per month.</p>
+      <p>If it makes sense to work together, great. If not, you still walk away with a clear AI roadmap for your business. Free.</p>
+      <p>ถ้าสนใจ DM มาเลย หรือ email มาที่ tanyawit@mhoooo.com</p>
+      <p>No hard sell. I'm one person running a company too — I don't have time for BS, and neither do you.</p>
+      <p>Let's find your 3 hours. 🐷</p>
+      <p>→ mhoooo.com</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3: EMAIL TEMPLATES
+     ═══════════════════════════════════════ -->
+<div id="email" class="section">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <h2 class="section-title">Email Templates</h2>
+    <p class="section-desc">Ready-to-use email signature and templates for client communications.</p>
+  </div>
+
+  <div class="sub-tabs" data-tabgroup="email">
+    <button class="sub-tab active" data-tab="signature">Signature</button>
+    <button class="sub-tab" data-tab="inquiry">Inquiry Response</button>
+    <button class="sub-tab" data-tab="welcome">Welcome Email</button>
+    <button class="sub-tab" data-tab="followup">Follow-up</button>
+  </div>
+
+  <!-- Email Signature -->
+  <div class="tab-content active" data-tabcontent="signature">
+    <div class="card">
+      <button class="copy-btn" onclick="copyHTML('sig-html')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy HTML</button>
+      <div class="card-label">Email Signature — Preview</div>
+
+      <div class="email-preview">
+        <table cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+          <tr>
+            <td style="padding-right: 16px; border-right: 2px solid #8b5cf6; vertical-align: top;">
+              <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #8b5cf6, #06b6d4); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: bold; text-align: center; line-height: 60px;">M</div>
+            </td>
+            <td style="padding-left: 16px; vertical-align: top;">
+              <div style="font-size: 16px; font-weight: bold; color: #111;">Tanyawit Nilnavarat (Moo)</div>
+              <div style="font-size: 13px; color: #666; margin-top: 2px;">Founder — mhoooo</div>
+              <div style="font-size: 12px; color: #8b5cf6; margin-top: 2px; font-style: italic;">Your AI department.</div>
+              <div style="margin-top: 10px; font-size: 12px; color: #888;">
+                📩 tanyawit@mhoooo.com<br>
+                🌐 <a href="https://mhoooo.com" style="color: #8b5cf6; text-decoration: none;">mhoooo.com</a><br>
+                📍 Bangkok, Thailand
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="display:none" id="sig-html">&lt;table cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; font-size: 14px; color: #333;"&gt;
+  &lt;tr&gt;
+    &lt;td style="padding-right: 16px; border-right: 2px solid #8b5cf6; vertical-align: top;"&gt;
+      &lt;div style="width: 60px; height: 60px; background: linear-gradient(135deg, #8b5cf6, #06b6d4); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; font-weight: bold; text-align: center; line-height: 60px;"&gt;M&lt;/div&gt;
+    &lt;/td&gt;
+    &lt;td style="padding-left: 16px; vertical-align: top;"&gt;
+      &lt;div style="font-size: 16px; font-weight: bold; color: #111;"&gt;Tanyawit Nilnavarat (Moo)&lt;/div&gt;
+      &lt;div style="font-size: 13px; color: #666; margin-top: 2px;"&gt;Founder — mhoooo&lt;/div&gt;
+      &lt;div style="font-size: 12px; color: #8b5cf6; margin-top: 2px; font-style: italic;"&gt;Your AI department.&lt;/div&gt;
+      &lt;div style="margin-top: 10px; font-size: 12px; color: #888;"&gt;
+        📩 tanyawit@mhoooo.com&lt;br&gt;
+        🌐 &lt;a href="https://mhoooo.com" style="color: #8b5cf6; text-decoration: none;"&gt;mhoooo.com&lt;/a&gt;&lt;br&gt;
+        📍 Bangkok, Thailand
+      &lt;/div&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</div>
+    </div>
+  </div>
+
+  <!-- Inquiry Response -->
+  <div class="tab-content" data-tabcontent="inquiry">
+    <div class="card">
+      <button class="copy-btn" data-copy="email-inquiry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Inquiry Response Template</div>
+      <div class="card-body" id="email-inquiry">
+        <p><strong>Subject:</strong> Re: [Their subject] — Let's find your 3 hours</p>
+        <p>Hi [Name],</p>
+        <p>Thanks for reaching out — really appreciate you taking the time.</p>
+        <p>I'd love to understand more about [their business / what they mentioned]. The best way to figure out if AI makes sense for your situation is a quick 30-minute call where I ask a few questions about your daily operations.</p>
+        <p>By the end of the call, I'll map out exactly which tasks AI could handle for you — and roughly how much time that saves per week. No cost, no obligation.</p>
+        <p>Would any of these work for you?</p>
+        <p>• [Day 1], [Time]<br>
+        • [Day 2], [Time]<br>
+        • [Day 3], [Time]</p>
+        <p>If none of those work, just tell me what does and I'll make it happen.</p>
+        <p>Talk soon,<br>
+        Moo</p>
+        <p>—<br>
+        Tanyawit Nilnavarat<br>
+        Founder, mhoooo<br>
+        mhoooo.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome Email -->
+  <div class="tab-content" data-tabcontent="welcome">
+    <div class="card">
+      <button class="copy-btn" data-copy="email-welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Welcome Email — New Client Onboarding</div>
+      <div class="card-body" id="email-welcome">
+        <p><strong>Subject:</strong> Welcome to mhoooo — here's what happens next 🐷</p>
+        <p>Hi [Name],</p>
+        <p>Welcome aboard. Really excited to get started on this.</p>
+        <p>Here's what the next 2 weeks look like:</p>
+        <p><strong>Week 1 — Audit</strong><br>
+        I'll dive into your current operations — how you handle customers, content, data, and internal processes. The goal is to find the highest-leverage automation: the one thing that saves the most time with the least disruption.</p>
+        <p>I'll need:<br>
+        ✅ Access to your LINE OA / Facebook page (admin or editor)<br>
+        ✅ A list of your most time-consuming daily tasks<br>
+        ✅ Any existing tools you use (Google Sheets, CRM, POS, etc.)<br>
+        ✅ 30 minutes for a kickoff call</p>
+        <p><strong>Week 2 — Build &amp; Deploy</strong><br>
+        Your dedicated Mac Mini gets set up. I build and deploy the first automation. You see results before the second invoice.</p>
+        <p><strong>Week 3+ — Maintain &amp; Expand</strong><br>
+        The system runs. I monitor. We add more automations as your business needs evolve.</p>
+        <p>For our kickoff call, would [Day], [Time] work? If not, reply with a time that does.</p>
+        <p>Let's make your business run while you sleep. 🐷</p>
+        <p>Moo</p>
+        <p>—<br>
+        Tanyawit Nilnavarat<br>
+        Founder, mhoooo<br>
+        mhoooo.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Follow-up -->
+  <div class="tab-content" data-tabcontent="followup">
+    <div class="card">
+      <button class="copy-btn" data-copy="email-followup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Follow-up Template (Post-Consultation)</div>
+      <div class="card-body" id="email-followup">
+        <p><strong>Subject:</strong> Following up — your AI roadmap from our call</p>
+        <p>Hi [Name],</p>
+        <p>Great talking with you [today/yesterday]. Wanted to put what we discussed in writing so you have it.</p>
+        <p><strong>Your top 3 time-drains:</strong></p>
+        <p>1. [Task 1] — estimated [X] hours/week<br>
+        2. [Task 2] — estimated [X] hours/week<br>
+        3. [Task 3] — estimated [X] hours/week</p>
+        <p><strong>My recommendation:</strong><br>
+        Start with [Task] because [reason — highest time savings / quickest to implement / biggest revenue impact]. This alone should save your team approximately [X] hours per week.</p>
+        <p><strong>What it would look like:</strong><br>
+        [1-2 sentence description of the automation]</p>
+        <p><strong>Investment:</strong><br>
+        ฿[amount]/month — includes setup, dedicated hardware, ongoing maintenance, and my availability for adjustments.</p>
+        <p>No long-term contract. Month-to-month. If the system doesn't save you more time than it costs, you cancel. Simple.</p>
+        <p>Want to move forward? Just reply "let's go" and I'll send the onboarding email with next steps.</p>
+        <p>No pressure either way — the roadmap above is yours to keep regardless.</p>
+        <p>Moo</p>
+        <p>—<br>
+        Tanyawit Nilnavarat<br>
+        Founder, mhoooo<br>
+        mhoooo.com</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 4: BLOG POSTS
+     ═══════════════════════════════════════ -->
+<div id="blog" class="section">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <h2 class="section-title">Blog Posts</h2>
+    <p class="section-desc">SEO-optimized long-form articles for mhoooo.com/blog. Ready to publish.</p>
+  </div>
+
+  <div class="sub-tabs" data-tabgroup="blog">
+    <button class="sub-tab active" data-tab="blog1">Why I Started mhoooo</button>
+    <button class="sub-tab" data-tab="blog2">What Does an AI Department Do?</button>
+  </div>
+
+  <!-- Blog 1 -->
+  <div class="tab-content active" data-tabcontent="blog1">
+    <div class="card">
+      <button class="copy-btn" data-copy="blog1-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Blog Post</div>
+      <div class="card-title">Why I Started mhoooo</div>
+
+      <div class="blog-meta">
+        <span class="blog-meta-tag">~1,100 words</span>
+        <span class="blog-meta-tag">Slug: /blog/why-i-started-mhoooo</span>
+        <span class="blog-meta-tag">Keywords: AI consulting Thailand, Thai AI company</span>
+      </div>
+
+      <div class="blog-content" id="blog1-content">
+        <h2>I Lost Everything Before I Built Anything</h2>
+
+        <p>In 2022, I was living in Seattle with a portfolio that made me feel invincible. GameFi was booming. Play-to-earn tokens were printing money. I was 27 years old and genuinely believed I'd figured out wealth.</p>
+
+        <p>Then the market turned. And instead of cutting my losses, I did what every overconfident first-time investor does — I bought the dip. Then I bought the next dip. And the one after that.</p>
+
+        <p>No stop-loss. No exit strategy. Just conviction without a system.</p>
+
+        <p>By the time I accepted reality, my portfolio was gone. Not "down 60%" gone — <em>gone</em> gone. I couldn't afford to stay in the US. So I moved back to Bangkok, back to my parents' place, and started over from zero.</p>
+
+        <p>That failure became the foundation of everything I'm building now.</p>
+
+        <h2>The Lesson That Changed How I Think</h2>
+
+        <p>The crypto crash didn't teach me that investing is bad. It taught me that <strong>conviction without systems is gambling</strong>.</p>
+
+        <p>A stop-loss is a system. A diversified portfolio is a system. Dollar-cost averaging is a system. I had none of them. I had vibes and a Telegram group telling me to hold.</p>
+
+        <p>When I started looking at how Thai businesses operate, I saw the same pattern everywhere. Owners working 14-hour days, running every part of their business manually, powered by sheer willpower and hustle. Incredible work ethic — zero systems.</p>
+
+        <p>And the gap between them and their bigger competitors wasn't talent. It wasn't even money. It was <strong>leverage</strong>. Big companies have teams and tools that multiply every hour of work. Small businesses have one person doing everything.</p>
+
+        <p>That's when AI consulting in Thailand stopped being an abstract idea and became obvious.</p>
+
+        <h2>Why Thailand, Why Now</h2>
+
+        <p>Thailand's digital economy is projected to reach $53 billion by 2030, according to Google, Temasek, and Bain's e-Conomy Southeast Asia report. The Thai government's OTOD (One Tambon, One Digital) programme is pushing digital transformation to the grassroots level. Royal Decree 802 gives businesses a 200% tax deduction on AI and digital technology investments.</p>
+
+        <p>The infrastructure is there. The incentives are there. What's <em>not</em> there is someone who can translate AI from English-language tech demos into practical Thai-business operations.</p>
+
+        <p>Big consulting firms like Deloitte and Accenture serve enterprises with million-baht budgets. Free tools like ChatGPT are powerful but generic — they don't know your business, your customers, or your workflows. There's a massive gap between "AI is amazing" and "AI is making me money."</p>
+
+        <p>mhoooo exists to close that gap.</p>
+
+        <h2>What mhoooo Actually Does</h2>
+
+        <p>We're not a software company. We don't sell licenses or subscriptions to a product. We're an <strong>AI consulting company</strong> that embeds into your business and builds custom AI systems that run on your own hardware.</p>
+
+        <p>Every client gets a dedicated Mac Mini — their own private AI server. No shared cloud. No data going to third-party servers. Your AI works exclusively for you.</p>
+
+        <p>What those systems do depends entirely on your business:</p>
+
+        <ul>
+          <li>A cleaning company in Florida gets automated scheduling and quote generation</li>
+          <li>A resin art brand in Bangkok gets AI-generated product descriptions and social content</li>
+          <li>A golf tour operator gets automated itinerary building and customer follow-ups</li>
+          <li>A logistics startup gets competitive analysis and route optimization</li>
+        </ul>
+
+        <p>We start with a 1-week audit to understand where you're losing time, then build the highest-impact automation first. Most clients see their first system live within 2 weeks.</p>
+
+        <h2>Why "mhoooo"?</h2>
+
+        <p>My Thai nickname is Moo (หมู). It means pig. The five o's are just how I roll — because why have one "o" when you can have five?</p>
+
+        <p>But there's something more to it. The pig is the logo — a low-poly wireframe pig, half blueprint and half creative expression. It represents what we do: take something ordinary and everyday (your business operations) and wire them up with intelligence.</p>
+
+        <p>ธุรกิจของคุณ + ระบบ AI = อะไรก็เป็นไปได้</p>
+
+        <h2>Who This Is For</h2>
+
+        <p>If you're a Thai business owner (or serving the Thai market) and any of these sound familiar:</p>
+
+        <ul>
+          <li>You know AI could help but have no idea where to start</li>
+          <li>You've tried ChatGPT and thought "this is cool but it doesn't do my actual work"</li>
+          <li>You can't afford a full tech team but desperately need one</li>
+          <li>You're drowning in repetitive tasks that don't need a human brain</li>
+          <li>You want your data to stay private, not fed into someone else's model</li>
+        </ul>
+
+        <p>Then mhoooo was built for you.</p>
+
+        <h2>The Promise</h2>
+
+        <p>I'm not here to sell the future of AI. I'm here to make AI work for your business <em>today</em>.</p>
+
+        <p>No six-month implementation timelines. No discovery phases that cost more than the solution. No jargon. Just systems that save you time and make you money.</p>
+
+        <p>I rebuilt my life with systems after losing everything. Now I build those systems for others.</p>
+
+        <p>ถ้าพร้อม ทักมาได้เลยครับ — tanyawit@mhoooo.com</p>
+
+        <p><em>— Moo, Founder of mhoooo</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog 2 -->
+  <div class="tab-content" data-tabcontent="blog2">
+    <div class="card">
+      <button class="copy-btn" data-copy="blog2-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy</button>
+      <div class="card-label">Blog Post</div>
+      <div class="card-title">What Does an AI Department Actually Do?</div>
+
+      <div class="blog-meta">
+        <span class="blog-meta-tag">~1,100 words</span>
+        <span class="blog-meta-tag">Slug: /blog/what-does-an-ai-department-actually-do</span>
+        <span class="blog-meta-tag">Keywords: AI automation business, AI partner Thailand</span>
+      </div>
+
+      <div class="blog-content" id="blog2-content">
+        <h2>You Don't Need to Understand AI. You Need AI That Understands You.</h2>
+
+        <p>Every week, someone asks me: "Moo, what does an AI department actually <em>do</em>?" They get the concept in theory — artificial intelligence, automation, efficiency. But when it comes to their actual business, the connection breaks.</p>
+
+        <p>So let me make it concrete. No buzzwords. No diagrams. Just real examples from real businesses.</p>
+
+        <h2>Think of It Like Hiring a Team — Except It's Software</h2>
+
+        <p>An AI department is a set of systems that handle specific jobs in your business. Not all jobs — the repetitive, time-consuming, pattern-based ones that are eating your hours but don't need creative human thinking.</p>
+
+        <p>At a large corporation, this might be a 30-person team with data scientists, ML engineers, and product managers. At a Thai SME working with mhoooo, it's a collection of AI systems running on a dedicated Mac Mini in your office (or ours), managed by one person — me.</p>
+
+        <p>Same output. Fraction of the cost. Let me show you what that looks like.</p>
+
+        <h2>Real Example: LINE Customer Service Automation</h2>
+
+        <p><strong>The problem:</strong> A service business in Bangkok was spending 4+ hours per day answering LINE messages. The same 15 questions, over and over. "เปิดกี่โมง?" "ราคาเท่าไหร่?" "จองยังไง?" The owner was answering messages at midnight.</p>
+
+        <p><strong>The AI solution:</strong> We built a LINE OA chatbot that understands natural Thai language — not the robotic keyword-matching kind. It handles FAQs, sends price lists, books appointments, and escalates complex questions to the human team with full context.</p>
+
+        <p><strong>The result:</strong> 80% of incoming messages handled automatically. The owner got 3 hours back every day. The customer experience actually <em>improved</em> because response time went from 20 minutes to 5 seconds.</p>
+
+        <h2>Real Example: Content Pipeline</h2>
+
+        <p><strong>The problem:</strong> A small brand was posting on Facebook and Instagram 3 times a week. Each post took about 45 minutes — brainstorming, writing, finding images, formatting. That's over 2 hours a week just on social content, and they still felt like they weren't posting enough.</p>
+
+        <p><strong>The AI solution:</strong> We built a content pipeline that generates 2 weeks of social posts at once, in the brand's voice, with relevant hashtags and image suggestions. The owner reviews and approves with one click. Total time: 20 minutes for 2 weeks of content.</p>
+
+        <p><strong>The result:</strong> Posting frequency doubled. Engagement went up 40%. The owner went from dreading content creation to barely thinking about it.</p>
+
+        <h2>Real Example: Competitive Intelligence</h2>
+
+        <p><strong>The problem:</strong> A business owner was manually checking 5 competitor Facebook pages and 3 competitor websites every week, copying prices into a spreadsheet, and trying to spot trends. It took about 3 hours per session and the data was always incomplete.</p>
+
+        <p><strong>The AI solution:</strong> An automated monitoring system that tracks competitor pricing, new products, promotions, and social media activity daily. It produces a weekly summary report highlighting changes, trends, and opportunities — delivered to the owner's inbox every Monday morning.</p>
+
+        <p><strong>The result:</strong> Better competitive intelligence with zero manual effort. The owner caught a competitor's price drop within 24 hours (instead of 2 weeks later) and adjusted their promotion immediately.</p>
+
+        <h2>What an AI Department Does NOT Do</h2>
+
+        <p>Let me be clear about what AI is bad at, because overpromising is the fastest way to waste your money:</p>
+
+        <ul>
+          <li><strong>It doesn't replace creative judgment.</strong> AI generates options. You pick the winner.</li>
+          <li><strong>It doesn't handle genuinely novel situations.</strong> Angry customer having a unique problem? That's still you.</li>
+          <li><strong>It doesn't work without your input upfront.</strong> We need to understand your business before building anything.</li>
+          <li><strong>It's not magic.</strong> It's software. Good software, configured well, for the right tasks.</li>
+        </ul>
+
+        <p>The businesses that get the most from AI are the ones that understand this: <strong>AI handles the repeatable. You handle the remarkable.</strong></p>
+
+        <h2>The mhoooo Process: Audit → Build → Maintain</h2>
+
+        <p>Here's how we actually create an AI department for your business:</p>
+
+        <h3>Step 1: Audit (Week 1)</h3>
+        <p>I spend time understanding your operations. Where does time go? What gets repeated? What keeps falling through the cracks? ดูว่างานติดตรงไหน อะไรกินเวลาเยอะสุด</p>
+
+        <h3>Step 2: Build (Week 2)</h3>
+        <p>We pick the highest-leverage automation and build it first. Your dedicated Mac Mini gets configured. The first system goes live. You see results before the month is out.</p>
+
+        <h3>Step 3: Maintain &amp; Expand (Ongoing)</h3>
+        <p>The system runs. I monitor performance, fix edge cases, and optimize. As your business evolves, we add more automations. Your AI department grows with you.</p>
+
+        <p>No six-month implementation timeline. No steering committees. No "discovery phase" that costs more than the actual build. Week 1: understand. Week 2: deliver. Week 3: improve.</p>
+
+        <h2>How Much Does It Cost?</h2>
+
+        <p>Less than hiring one junior employee. Our monthly packages start at ฿15,000 and include everything — hardware, setup, maintenance, and my direct availability. No hidden fees. Month-to-month. Cancel anytime.</p>
+
+        <p>For context, a fresh graduate in Bangkok costs ฿15,000-20,000/month in salary alone — before benefits, training, management overhead, and the three months it takes before they're productive. Your AI department is productive on Day 1.</p>
+
+        <h2>Is It Right for Your Business?</h2>
+
+        <p>If you answer "yes" to any of these, it probably is:</p>
+
+        <ul>
+          <li>You're spending 2+ hours per day on tasks that follow a repeatable pattern</li>
+          <li>You know you should be using AI but don't know where to start</li>
+          <li>You've tried free AI tools and they're "cool" but haven't actually changed your workflow</li>
+          <li>You want your business data to stay private, not uploaded to some cloud service</li>
+          <li>You can't justify the cost of a full tech team but need the output of one</li>
+        </ul>
+
+        <p>The fastest way to find out: <strong>30 minutes on a call with me</strong>. I'll identify your top 3 automations and estimate the time savings. Free, no obligation.</p>
+
+        <p>ทักมาได้เลยครับ — DM or email tanyawit@mhoooo.com</p>
+
+        <p><em>— Moo, Founder of mhoooo</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 5: BRAND GUIDELINES
+     ═══════════════════════════════════════ -->
+<div id="brand" class="section">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <h2 class="section-title">Brand Guidelines</h2>
+    <p class="section-desc">Colors, typography, voice, and identity standards for mhoooo.</p>
+  </div>
+
+  <!-- Colors -->
+  <div class="card">
+    <div class="card-label">Color Palette</div>
+    <div class="card-title" style="margin-bottom:20px">Core Colors</div>
+
+    <div class="color-grid">
+      <div class="color-card" onclick="copyText('#0a0a0f', this)">
+        <div class="color-swatch" style="background:#0a0a0f"><span>#0a0a0f</span></div>
+        <div class="color-info">
+          <div class="color-name">Background</div>
+          <div class="color-use">Primary background, dark base</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyText('#8b5cf6', this)">
+        <div class="color-swatch" style="background:#8b5cf6"><span>#8b5cf6</span></div>
+        <div class="color-info">
+          <div class="color-name">Purple</div>
+          <div class="color-use">Primary accent, CTAs, links</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyText('#06b6d4', this)">
+        <div class="color-swatch" style="background:#06b6d4"><span>#06b6d4</span></div>
+        <div class="color-info">
+          <div class="color-name">Cyan</div>
+          <div class="color-use">Secondary accent, highlights</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title" style="margin-bottom:20px; margin-top:24px">Extended Palette</div>
+    <div class="color-grid">
+      <div class="color-card" onclick="copyText('#111118', this)">
+        <div class="color-swatch" style="background:#111118"><span>#111118</span></div>
+        <div class="color-info">
+          <div class="color-name">Surface</div>
+          <div class="color-use">Cards, elevated backgrounds</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyText('#1a1a24', this)">
+        <div class="color-swatch" style="background:#1a1a24"><span>#1a1a24</span></div>
+        <div class="color-info">
+          <div class="color-name">Elevated</div>
+          <div class="color-use">Buttons, inputs, hover states</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyText('#e4e4ed', this)">
+        <div class="color-swatch" style="background:#e4e4ed"><span>#e4e4ed</span></div>
+        <div class="color-info">
+          <div class="color-name">Text</div>
+          <div class="color-use">Primary text, headings</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyText('#8888a4', this)">
+        <div class="color-swatch" style="background:#8888a4"><span>#8888a4</span></div>
+        <div class="color-info">
+          <div class="color-name">Muted</div>
+          <div class="color-use">Secondary text, descriptions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="card">
+    <div class="card-label">Typography</div>
+    <div class="card-title" style="margin-bottom:20px">Font System</div>
+
+    <div class="font-sample">
+      <div class="font-name">Display — Outfit</div>
+      <div class="font-display-sample">Your AI department.</div>
+      <div style="font-family: var(--font-display); font-size: 16px; color: var(--text-muted);">Used for headings, hero text, navigation, and UI elements. A clean geometric sans-serif that balances warmth with professionalism.</div>
+      <div class="font-weights">
+        <div class="font-weight-item"><span>300</span> Light</div>
+        <div class="font-weight-item"><span>400</span> Regular</div>
+        <div class="font-weight-item"><span>500</span> Medium</div>
+        <div class="font-weight-item"><span>600</span> SemiBold</div>
+        <div class="font-weight-item"><span>700</span> Bold</div>
+        <div class="font-weight-item"><span>800</span> ExtraBold</div>
+      </div>
+    </div>
+
+    <div class="font-sample">
+      <div class="font-name">Mono — JetBrains Mono</div>
+      <div class="font-mono-sample">const ai = new AIPartner('mhoooo');</div>
+      <div style="font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); margin-top: 8px;">Used for code snippets, technical labels, section numbers, metadata, and small UI accents. Reinforces the tech-forward identity.</div>
+      <div class="font-weights">
+        <div class="font-weight-item"><span>400</span> Regular</div>
+        <div class="font-weight-item"><span>500</span> Medium</div>
+        <div class="font-weight-item"><span>600</span> SemiBold</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice & Tone -->
+  <div class="card">
+    <div class="card-label">Voice &amp; Tone</div>
+    <div class="card-title">How mhoooo Communicates</div>
+    <div class="card-body">
+      <h4>Tagline</h4>
+      <p style="font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 16px;">Your AI department.</p>
+
+      <h4>Voice Characteristics</h4>
+      <ul>
+        <li><strong>Casual and direct.</strong> We talk like a smart friend, not a corporation. No "we leverage synergies" — we "save you 3 hours a day."</li>
+        <li><strong>Thai-English code-switching.</strong> Our audience is bilingual. We mix languages naturally, the way Thai professionals actually communicate. เราพูดแบบที่คนไทยพูดกันจริงๆ</li>
+        <li><strong>Confident but honest.</strong> We know what we can do. We also say what we can't. No overpromising. No AI hype.</li>
+        <li><strong>Results-first.</strong> We lead with outcomes, not technology. "Save 3 hours per day" beats "machine learning-powered NLP pipeline."</li>
+        <li><strong>Personal.</strong> Moo is the face and voice. First person, real stories, real numbers. This isn't a faceless brand — it's a person you trust with your business.</li>
+      </ul>
+
+      <h4>Writing Rules</h4>
+      <ul>
+        <li>Short paragraphs. One idea per paragraph.</li>
+        <li>Bullet points for lists, prose for stories.</li>
+        <li>Numbers over adjectives. "3 hours" beats "significant time savings."</li>
+        <li>Address the reader directly. "You" and "your" over "businesses" and "clients."</li>
+        <li>Thai for emotional emphasis and relatability. English for technical precision.</li>
+        <li>Always end with a clear CTA. No ambiguity about next steps.</li>
+      </ul>
+
+      <h4>Words We Use</h4>
+      <p>Systems, leverage, automate, build, deploy, save time, dedicated, private, your own, embedded, partner</p>
+
+      <h4>Words We Avoid</h4>
+      <p>Synergy, disrupt, scalable, enterprise-grade, blockchain, revolutionary, AI-powered (overused), cutting-edge, solutions provider</p>
+    </div>
+  </div>
+
+  <!-- Logo -->
+  <div class="card">
+    <div class="card-label">Logo</div>
+    <div class="card-title">Identity Mark</div>
+    <div class="card-body">
+      <p><strong>Concept:</strong> Low-poly wireframe pig — half blueprint, half creative expression. Represents transforming ordinary business operations into something intelligent and systematized.</p>
+      <p><strong>Usage:</strong></p>
+      <ul>
+        <li>Primary mark: Low-poly pig icon + "mhoooo" wordmark</li>
+        <li>Icon only: For favicons, social avatars, app icons</li>
+        <li>Wordmark only: For minimal contexts, email signatures, footers</li>
+      </ul>
+      <p><strong>Clear space:</strong> Minimum clear space around the logo equals the height of the "m" in the wordmark.</p>
+      <p><strong>Minimum size:</strong> 24px height for digital, 10mm for print.</p>
+      <p><strong>Color usage:</strong></p>
+      <ul>
+        <li>Primary: Purple-cyan gradient on dark background</li>
+        <li>Monochrome: White on dark, or dark on light</li>
+        <li>Never: Stretched, rotated, or placed on busy backgrounds</li>
+      </ul>
+
+      <div style="display: flex; gap: 24px; margin-top: 24px; flex-wrap: wrap;">
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 32px 40px; display: flex; align-items: center; gap: 16px;">
+          <svg width="40" height="40" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#8b5cf6"/>
+                <stop offset="100%" style="stop-color:#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <polygon points="50,15 75,30 85,55 70,80 30,80 15,55 25,30" fill="none" stroke="url(#logoGrad)" stroke-width="2.5"/>
+            <polygon points="50,15 75,30 50,45" fill="none" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="25,30 50,45 15,55" fill="none" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.6"/>
+            <polygon points="50,45 85,55 70,80 30,80 15,55" fill="none" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="35" cy="40" r="3" fill="url(#logoGrad)"/>
+            <circle cx="65" cy="40" r="3" fill="url(#logoGrad)"/>
+            <ellipse cx="50" cy="55" rx="10" ry="7" fill="none" stroke="url(#logoGrad)" stroke-width="2"/>
+            <circle cx="45" cy="54" r="2" fill="url(#logoGrad)" opacity="0.7"/>
+            <circle cx="55" cy="54" r="2" fill="url(#logoGrad)" opacity="0.7"/>
+          </svg>
+          <span style="font-family: var(--font-display); font-size: 28px; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">mhoooo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emoji / Icon -->
+  <div class="card">
+    <div class="card-label">Brand Mark</div>
+    <div class="card-title">The 🐷 Emoji</div>
+    <div class="card-body">
+      <p>The pig emoji 🐷 is our unofficial brand mark across social media. Use it:</p>
+      <ul>
+        <li>At the end of posts and bios as a signature</li>
+        <li>In casual communications and DMs</li>
+        <li>As a separator in lists or thread posts</li>
+        <li>Never in formal documents, contracts, or invoices</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content-area -->
+</main>
+
+</div><!-- /app -->
+
+<!-- Toast notification -->
+<div class="toast" id="toast">✓ Copied to clipboard</div>
+
+<!-- Deerflow badge -->
+<a href="https://deerflow.tech" target="_blank" class="deerflow-badge">✦ Created with Deerflow</a>
+
+<script>
+// ═══════════════════════════════════════════
+// COPY TO CLIPBOARD
+// ═══════════════════════════════════════════
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = '✓ ' + (msg || 'Copied to clipboard');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function copyText(text, el) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Copied: ' + text);
+  });
+}
+
+function copyHTML(id) {
+  const el = document.getElementById(id);
+  const html = el.innerHTML
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+  navigator.clipboard.writeText(html).then(() => {
+    showToast('HTML copied to clipboard');
+  });
+}
+
+// Generic copy buttons
+document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.dataset.copy;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const text = target.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+      showToast();
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy';
+      }, 2000);
+    });
+  });
+});
+
+// ═══════════════════════════════════════════
+// SUB-TABS
+// ═══════════════════════════════════════════
+document.querySelectorAll('.sub-tabs').forEach(tabGroup => {
+  const group = tabGroup.dataset.tabgroup;
+  const tabs = tabGroup.querySelectorAll('.sub-tab');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Deactivate all tabs in group
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      // Find parent section and toggle content
+      const section = tabGroup.closest('.section');
+      const contents = section.querySelectorAll('.tab-content');
+      contents.forEach(c => c.classList.remove('active'));
+
+      const targetContent = section.querySelector(`[data-tabcontent="${tab.dataset.tab}"]`);
+      if (targetContent) targetContent.classList.add('active');
+    });
+  });
+});
+
+// ═══════════════════════════════════════════
+// SIDEBAR NAVIGATION
+// ═══════════════════════════════════════════
+const navLinks = document.querySelectorAll('.nav-link');
+
+// Scroll spy
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.section === id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+document.querySelectorAll('.section').forEach(section => {
+  observer.observe(section);
+});
+
+// Click handling
+navLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    // Close mobile sidebar
+    document.querySelector('.sidebar').classList.remove('open');
+    document.querySelector('.overlay').classList.remove('open');
+  });
+});
+
+// ═══════════════════════════════════════════
+// MOBILE SIDEBAR TOGGLE
+// ═══════════════════════════════════════════
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('open');
+  document.querySelector('.overlay').classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════
+// STAGGERED ANIMATIONS
+// ═══════════════════════════════════════════
+const sections = document.querySelectorAll('.section');
+sections.forEach((section, i) => {
+  section.style.animationDelay = `${i * 0.1}s`;
+});
+</script>
+</body>
+</html>
